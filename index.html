@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumen · AI video studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2028;--mute:#8b7c86;--line:#efe3e8;--rose:#e0749c;--rose2:#f3b3c9;--blush:#fff4f8;--grey:#f5f4f6;--white:#fff;--ok:#4f9d7a;--bad:#c4455f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:15px/1.5 Manrope,system-ui,sans-serif;color:var(--ink);background:radial-gradient(900px 500px at 85% -10%,#ffe3ee,transparent 60%),radial-gradient(700px 500px at -10% 20%,#fdeef4,transparent 60%),var(--grey);min-height:100vh}
+nav{display:flex;align-items:center;justify-content:space-between;padding:18px clamp(16px,5vw,56px);position:sticky;top:0;background:rgba(245,244,246,.8);backdrop-filter:blur(12px);z-index:5}
+.logo{font:26px 'Instrument Serif',serif;letter-spacing:.01em;display:flex;gap:8px;align-items:center}
+.logo i{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--rose2),var(--rose))}
+nav a{color:var(--mute);text-decoration:none;font-weight:600;padding:8px 16px;border-radius:99px;transition:.2s}
+nav a.on,nav a:hover{background:var(--white);color:var(--ink);box-shadow:0 2px 10px #e0749c1f}
+main{max-width:1080px;margin:0 auto;padding:0 clamp(16px,5vw,32px) 80px}
+h1{font:400 clamp(44px,8vw,84px)/1 'Instrument Serif',serif;margin:40px 0 12px;letter-spacing:-.02em;text-align:center}
+.sub{text-align:center;color:var(--mute);margin:0 auto 32px;max-width:520px}
+.box{background:var(--white);border-radius:28px;padding:22px;box-shadow:0 20px 60px #e0749c26;border:1px solid var(--line)}
+textarea{width:100%;min-height:150px;border:0;resize:vertical;font:inherit;font-size:16px;color:var(--ink);outline:0;background:transparent}
+.row{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;margin-top:14px;padding-top:16px;border-top:1px solid var(--line)}
+.grp label{display:block;font-size:12px;color:var(--mute);font-weight:600;margin-bottom:6px}
+.seg{display:flex;background:var(--grey);border-radius:99px;padding:3px;gap:2px}
+.seg button{border:0;background:0;font:inherit;font-size:13px;font-weight:600;padding:7px 13px;border-radius:99px;color:var(--mute);cursor:pointer;transition:.2s}
+.seg button.on{background:var(--white);color:var(--ink);box-shadow:0 1px 6px #0000001a}
+.seg input{width:56px;border:0;background:transparent;font:inherit;font-size:13px;font-weight:600;text-align:center;outline:0}
+.btn{border:0;font:inherit;font-weight:700;border-radius:99px;padding:13px 26px;cursor:pointer;transition:.2s;text-decoration:none;display:inline-block;font-size:14px}
+.go{background:linear-gradient(135deg,var(--rose2),var(--rose));color:#fff;margin-left:auto;box-shadow:0 8px 24px #e0749c55}
+.go:hover{transform:translateY(-1px);box-shadow:0 12px 28px #e0749c70}.go:disabled{opacity:.5;transform:none;cursor:wait}
+.ghost{background:var(--blush);color:var(--rose);padding:9px 16px;font-size:13px}.ghost:hover{background:#ffe6ef}
+.ghost.del{color:var(--bad)}
+.thumbbtn{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute)}
+.thumbbtn img{width:36px;height:36px;border-radius:10px;object-fit:cover}
+.note{background:#fff;border:1px solid var(--rose2);color:var(--ink);border-radius:18px;padding:14px 18px;margin-bottom:20px;font-size:14px}
+.note b{color:var(--rose)}.err{color:var(--bad);font-size:13px;margin:10px 4px 0}
+h2{font:400 34px 'Instrument Serif',serif;margin:52px 0 18px;display:flex;justify-content:space-between;align-items:baseline}
+h2 a{font:600 13px Manrope;color:var(--rose);text-decoration:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.card{background:var(--white);border-radius:24px;overflow:hidden;border:1px solid var(--line);transition:.25s}
+.card:hover{transform:translateY(-3px);box-shadow:0 16px 40px #e0749c24}
+.thumb{background:linear-gradient(135deg,#ffe9f1,#f4f1f6);aspect-ratio:16/9;display:grid;place-items:center;cursor:pointer;position:relative}
+.thumb.s9{aspect-ratio:9/12}.thumb.s1{aspect-ratio:1}
+.thumb video{width:100%;height:100%;object-fit:cover}
+.st{font-size:13px;font-weight:600;color:var(--rose);text-align:center;padding:12px}
+.meta{padding:14px 16px 16px}
+.title{width:100%;border:0;font:600 15px Manrope;background:transparent;color:var(--ink);padding:2px 0;outline:0;border-bottom:1px dashed transparent}
+.title:focus,.title:hover{border-bottom-color:var(--rose2)}
+.meta p{margin:2px 0 10px;color:var(--mute);font-size:12.5px}
+.bar{height:6px;border-radius:9px;background:var(--grey);overflow:hidden;margin:6px 0 10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--rose2),var(--rose));transition:width .8s}
+.acts{display:flex;flex-wrap:wrap;gap:6px}.fail{color:var(--bad);font-size:12.5px;margin:0 0 8px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mute);padding:44px;background:var(--white);border-radius:24px;border:1px dashed var(--rose2)}
+dialog{border:0;border-radius:24px;padding:0;max-width:min(900px,94vw);background:#000;overflow:hidden}dialog::backdrop{background:#2b202899;backdrop-filter:blur(4px)}
+dialog video{display:block;max-width:100%;max-height:84vh}
+.hide{display:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){.go{width:100%;margin:0}}
+</style></head><body>
+<nav><div class="logo"><i></i>Lumen</div><div><a href="#/" id="n1">Create</a><a href="#/videos" id="n2">My videos</a></div></nav>
+<main>
+<section id="create">
+<h1>Create anything with AI.</h1>
+<p class="sub">Describe your whole video once. Lumen plans every shot, keeps characters and places consistent, and renders it as one video.</p>
+<div id="cfg"></div>
+<div class="box">
+<textarea id="prompt" placeholder="A woman with a honey-blonde braid and a cream apron makes pink macarons in a rainy pastel kitchen. Start with sifting almond flour, then whisking egg whites, folding, piping, baking, and filling. Slow dolly-in, soft window light, rain sounds…"></textarea>
+<div class="row">
+<div class="grp"><label>Length</label><div class="seg" id="dur"><button data-v="30" class="on">30 sec</button><button data-v="60">1 min</button><button data-v="120">2 min</button><button data-v="300">5 min</button><button data-v="c">Custom</button></div></div>
+<div class="grp hide" id="cust"><label>Minutes</label><div class="seg"><input id="cm" type="number" min="1" value="3"></div></div>
+<div class="grp"><label>Quality</label><div class="seg" id="q"><button data-v="720p" class="on">720p</button><button data-v="1080p">1080p</button><button data-v="4K">4K</button></div></div>
+<div class="grp"><label>Format</label><div class="seg" id="ar"><button data-v="16:9" class="on">Landscape</button><button data-v="9:16">Portrait</button><button data-v="1:1">Square</button></div></div>
+</div>
+<div class="row" style="border:0;margin-top:6px;padding-top:0">
+<label class="btn ghost" for="img">Upload image</label><input id="img" type="file" accept="image/*" class="hide">
+<span class="thumbbtn" id="imgi"></span>
+<button class="btn go" id="gen">Generate video</button></div>
+<div class="err" id="err"></div>
+</div>
+<h2>Recent videos <a href="#/videos">See all</a></h2><div class="grid" id="recent"></div>
+</section>
+<section id="lib" class="hide"><h2 style="margin-top:40px">My videos</h2><div class="grid" id="all"></div></section>
+</main>
+<dialog id="dlg"><video controls playsinline></video></dialog>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cfg={missing:[],maxMinutes:30},vids=[],st={dur:30,q:'720p',ar:'16:9'},file=null,poll;
+const fmt=s=>s<60?s+' sec':(s%60?Math.floor(s/60)+' min '+s%60+' sec':s/60+' min');
+const api=async(u,o)=>{const r=await fetch(u,o);const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Request failed');return j};
+function seg(id,key){$('#'+id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#'+id+' .on')?.classList.remove('on');b.classList.add('on');st[key]=b.dataset.v;if(id==='dur')$('#cust').classList.toggle('hide',b.dataset.v!=='c')})}
+seg('dur','dur');seg('q','q');seg('ar','ar');
+$('#img').onchange=e=>{file=e.target.files[0]||null;$('#imgi').innerHTML=file?`<img src="${URL.createObjectURL(file)}">${esc(file.name)}`:''};
+$('#gen').onclick=async()=>{
+ $('#err').textContent='';const d=st.dur==='c'?Math.round($('#cm').value*60):+st.dur;
+ const f=new FormData();f.append('prompt',$('#prompt').value);f.append('duration',d);f.append('quality',st.q);f.append('aspect',st.ar);if(file)f.append('image',file);
+ $('#gen').disabled=true;try{await api('/api/videos',{method:'POST',body:f});$('#prompt').value='';location.hash='#/videos';await load()}catch(e){$('#err').textContent=e.message}$('#gen').disabled=false};
+const label=v=>({queued:'Queued',planning:'Planning shots',generating:`Generating shot ${Math.min(v.progress.done+1,v.progress.total)} of ${v.progress.total}`,stitching:'Assembling final video'}[v.status]||'');
+const card=v=>{const busy=!['done','failed'].includes(v.status),pct=v.progress.total?Math.round(v.progress.done/v.progress.total*100):0;
+return `<article class="card" data-id="${v.id}"><div class="thumb s${v.aspect==='9:16'?9:v.aspect==='1:1'?1:16}" ${v.status==='done'?'data-play':''}>${v.status==='done'?`<video src="/files/${v.id}/final.mp4#t=0.5" preload="metadata" muted></video>`:`<div class="st">${v.status==='failed'?'Generation stopped':label(v)}</div>`}</div>
+<div class="meta"><input class="title" value="${esc(v.title)}" data-rename aria-label="Video title"><p>${fmt(v.duration)} · ${v.quality} · ${v.aspect}</p>
+${busy?`<div class="bar"><i style="width:${pct}%"></i></div><p>${label(v)}</p>`:''}${v.status==='failed'?`<p class="fail">${esc(v.error||'')}</p>`:''}
+<div class="acts">${v.status==='done'?`<a class="btn ghost" href="/files/${v.id}/final.mp4" download="${esc(v.title)}.mp4">Download</a>`:''}${v.status==='failed'?`<button class="btn ghost" data-resume>Resume</button>`:''}<button class="btn ghost" data-reuse>Use prompt</button><button class="btn ghost del" data-del>Delete</button></div></div></article>`};
+const empty='<div class="empty">No videos yet. Write a prompt above and press Generate video.</div>';
+function render(){const a=document.activeElement;if(a&&a.matches('[data-rename]'))return;
+ $('#recent').innerHTML=vids.slice(0,3).map(card).join('')||empty;$('#all').innerHTML=vids.map(card).join('')||empty;
+ clearTimeout(poll);if(vids.some(v=>!['done','failed'].includes(v.status)))poll=setTimeout(load,3000)}
+async function load(){try{vids=await api('/api/videos');render()}catch{}}
+document.addEventListener('click',async e=>{const c=e.target.closest('.card');if(!c)return;const id=c.dataset.id,v=vids.find(x=>x.id===id);
+ try{if(e.target.closest('[data-play]')){const d=$('#dlg');d.querySelector('video').src=`/files/${id}/final.mp4`;d.showModal();d.querySelector('video').play()}
+ else if(e.target.closest('[data-del]')){if(confirm('Delete this video permanently?')){await api('/api/videos/'+id,{method:'DELETE'});load()}}
+ else if(e.target.closest('[data-resume]')){await api(`/api/videos/${id}/resume`,{method:'POST'});load()}
+ else if(e.target.closest('[data-reuse]')){$('#prompt').value=v.prompt;location.hash='#/';scrollTo(0,0)}}catch(x){alert(x.message)}});
+document.addEventListener('change',async e=>{if(!e.target.matches('[data-rename]'))return;const id=e.target.closest('.card').dataset.id;try{await api('/api/videos/'+id,{method:'PATCH',headers:{'content-type':'application/json'},body:JSON.stringify({title:e.target.value})});load()}catch(x){alert(x.message)}});
+$('#dlg').addEventListener('close',()=>{const v=$('#dlg video');v.pause();v.removeAttribute('src')});
+$('#dlg').addEventListener('click',e=>{if(e.target.id==='dlg')e.target.close()});
+function route(){const lib=location.hash==='#/videos';$('#create').classList.toggle('hide',lib);$('#lib').classList.toggle('hide',!lib);$('#n1').classList.toggle('on',!lib);$('#n2').classList.toggle('on',lib)}
+addEventListener('hashchange',route);route();
+(async()=>{cfg=await api('/api/config');$('#cm').max=cfg.maxMinutes;
+ if(cfg.missing.length)$('#cfg').innerHTML=`<div class="note"><b>Setup needed.</b> Generation is disabled until the server has: ${cfg.missing.map(esc).join('; ')}. See the README.</div>`;
+ load()})();
+</script></body></html>
